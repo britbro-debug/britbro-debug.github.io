@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Future You | Compound Interest App</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f3f5fa;
+    --card: #ffffff;
+    --navy: #0b2545;
+    --ink: #1c2430;
+    --muted: #5b6676;
+    --rule: #e2e7ef;
+    --now: #2563c9;      /* series: start now */
+    --wait: #e0661f;     /* series: start later */
+    --put: #2f9a5a;      /* series: money you put in */
+    --good: #1f7a45;
+    --bad: #b4321f;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    line-height: 1.5;
+  }
+  a { color: var(--now); font-weight: 600; }
+
+  /* ---------- Header ---------- */
+  .top {
+    background: var(--navy);
+    color: #fff;
+    padding: 0.9rem 5%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem 1.5rem;
+  }
+  .logo {
+    font-family: "Montserrat", sans-serif;
+    font-weight: 800;
+    font-size: 1.35rem;
+    letter-spacing: 0.02em;
+    color: #fff;
+    text-decoration: none;
+  }
+  .logo span { color: #8db8ff; }
+  .top nav a { color: #d6deea; text-decoration: none; margin-left: 1.2rem; font-size: 0.95rem; }
+  .top nav a:hover { color: #fff; text-decoration: underline; }
+
+  .intro {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2.2rem 5% 0.5rem;
+  }
+  .intro h1 {
+    font-family: "Montserrat", sans-serif;
+    color: var(--navy);
+    font-size: clamp(1.9rem, 4vw, 2.8rem);
+    margin: 0 0 0.4rem;
+  }
+  .intro p { color: var(--muted); margin: 0; max-width: 46rem; font-size: 1.05rem; }
+
+  /* ---------- Layout ---------- */
+  .layout {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.5rem 5% 3rem;
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+  .card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 1.4rem 1.5rem;
+    box-shadow: 0 4px 18px rgba(11, 37, 69, 0.07);
+  }
+  .card h2 {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin: 0 0 1rem;
+  }
+  .stack { display: grid; gap: 1.5rem; }
+
+  /* ---------- Controls ---------- */
+  .controls { position: sticky; top: 1rem; }
+  .field { margin-bottom: 1.25rem; }
+  .field:last-child { margin-bottom: 0; }
+  .field-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 0.35rem;
+  }
+  .field label { font-weight: 600; font-size: 0.95rem; }
+  .field output {
+    font-weight: 700;
+    color: var(--navy);
+    font-variant-numeric: tabular-nums;
+  }
+  .hint { font-size: 0.8rem; color: var(--muted); margin-top: 0.2rem; }
+  input[type="range"] { width: 100%; accent-color: var(--navy); cursor: pointer; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; }
+  .chip {
+    border: 1px solid var(--rule);
+    background: #f7f9fc;
+    color: var(--ink);
+    border-radius: 2rem;
+    padding: 0.3rem 0.7rem;
+    font: inherit;
+    font-size: 0.8rem;
+    cursor: pointer;
+  }
+  .chip:hover { border-color: var(--navy); }
+  .chip.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .reset {
+    margin-top: 1.25rem;
+    width: 100%;
+    background: transparent;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 0.55rem;
+    font: inherit;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .reset:hover { border-color: var(--navy); color: var(--navy); }
+
+  /* ---------- Hero result ---------- */
+  .hero-result { background: var(--navy); color: #fff; }
+  .hero-result h2 { color: #aebbd0; }
+  .big {
+    font-family: "Montserrat", sans-serif;
+    font-size: clamp(2.4rem, 6vw, 3.8rem);
+    font-weight: 800;
+    line-height: 1.05;
+    font-variant-numeric: tabular-nums;
+  }
+  .big-sub { color: #cdd7e6; margin-top: 0.4rem; font-size: 1.05rem; }
+  .future-says {
+    margin-top: 1.1rem;
+    background: rgba(255, 255, 255, 0.08);
+    border-left: 4px solid #8db8ff;
+    padding: 0.7rem 0.9rem;
+    border-radius: 6px;
+    font-size: 0.98rem;
+  }
+  .future-says strong { color: #8db8ff; }
+
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+  }
+  .tile .label { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+  .tile .value {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--navy);
+    font-variant-numeric: tabular-nums;
+    margin-top: 0.15rem;
+  }
+  .tile .note { font-size: 0.82rem; color: var(--muted); }
+  .bar {
+    height: 10px;
+    border-radius: 6px;
+    background: var(--rule);
+    overflow: hidden;
+    margin-top: 0.6rem;
+    display: flex;
+    gap: 2px;
+  }
+  .bar span { display: block; height: 100%; }
+  .bar .b-put { background: var(--put); border-radius: 6px 0 0 6px; }
+  .bar .b-int { background: var(--now); border-radius: 0 6px 6px 0; }
+
+  /* ---------- Chart ---------- */
+  .legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin-bottom: 0.6rem; font-size: 0.88rem; }
+  .legend span { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--ink); }
+  .swatch { width: 18px; height: 0; border-top: 3px solid; display: inline-block; }
+  .swatch.dash { border-top-style: dashed; }
+  .chart-box { position: relative; width: 100%; height: 340px; }
+  canvas { display: block; width: 100%; height: 100%; }
+  .tooltip {
+    position: absolute;
+    pointer-events: none;
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    box-shadow: 0 6px 18px rgba(11, 37, 69, 0.15);
+    padding: 0.55rem 0.7rem;
+    font-size: 0.82rem;
+    min-width: 190px;
+    opacity: 0;
+    transition: opacity 0.1s;
+  }
+  .tooltip .t-age { font-weight: 700; color: var(--navy); margin-bottom: 0.25rem; }
+  .tooltip .row { display: flex; justify-content: space-between; gap: 1rem; font-variant-numeric: tabular-nums; }
+  .tooltip .row i { display: inline-block; width: 10px; height: 3px; margin-right: 6px; vertical-align: middle; }
+
+  /* ---------- Wait / goal cards ---------- */
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .callout { font-size: 1.02rem; }
+  .callout .num { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .loss { color: var(--bad); }
+  .gain { color: var(--good); }
+  .callout p { margin: 0 0 0.6rem; }
+  .callout p:last-child { margin-bottom: 0; }
+
+  /* ---------- Table ---------- */
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 0.95rem; }
+  th, td { text-align: right; padding: 0.55rem 0.5rem; border-bottom: 1px solid var(--rule); }
+  th:first-child, td:first-child { text-align: left; }
+  th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+  tr:last-child td { border-bottom: none; font-weight: 700; color: var(--navy); }
+
+  .fine { font-size: 0.8rem; color: var(--muted); text-align: center; max-width: 1200px; margin: 0 auto; padding: 0 5% 2.5rem; }
+
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: minmax(0, 1fr); }
+    .layout > * { min-width: 0; }
+    .tiles { grid-template-columns: 1fr 1fr; }
+    th, td { padding: 0.5rem 0.3rem; font-size: 0.85rem; }
+    .controls { position: static; }
+    .two { grid-template-columns: 1fr; }
+    .chart-box { height: 280px; }
+    .top nav a { margin: 0 1rem 0 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="logo" href="#">Future <span>You</span></a>
+  <nav>
+    <a href="scratch.html">&larr; Staying Active</a>
+    <a href="../index.html">Résumé</a>
+  </nav>
+</header>
+
+<section class="intro">
+  <h1>What will your money become?</h1>
+  <p>Small amounts saved early turn into a lot, thanks to compound interest. Move the sliders to see
+     what Future You ends up with, and what waiting would cost.</p>
+</section>
+
+<main class="layout">
+
+  <!-- ===== Controls ===== -->
+  <aside class="card controls" aria-label="Your numbers">
+    <h2>Your numbers</h2>
+
+    <div class="field">
+      <div class="field-head"><label for="age">Your age now</label><output id="ageOut"></output></div>
+      <input type="range" id="age" min="16" max="60" step="1" value="22">
+    </div>
+
+    <div class="field">
+      <div class="field-head"><label for="start">Starting amount</label><output id="startOut"></output></div>
+      <input type="range" id="start" min="0" max="50000" step="250" value="500">
+    </div>
+
+    <div class="field">
+      <div class="field-head"><label for="monthly">Saved each month</label><output id="monthlyOut"></output></div>
+      <input type="range" id="monthly" min="0" max="2000" step="25" value="200">
+      <div class="hint" id="perDay"></div>
+    </div>
+
+    <div class="field">
+      <div class="field-head"><label for="rate">Yearly return</label><output id="rateOut"></output></div>
+      <input type="range" id="rate" min="1" max="12" step="0.5" value="7">
+      <div class="chips" role="group" aria-label="Return presets">
+        <button class="chip" data-rate="4">Savings account 4%</button>
+        <button class="chip" data-rate="7">Index fund 7%</button>
+        <button class="chip" data-rate="10">Stocks, best case 10%</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="field-head"><label for="raise">Raise savings each year by</label><output id="raiseOut"></output></div>
+      <input type="range" id="raise" min="0" max="10" step="1" value="3">
+      <div class="hint">Like saving a bit more every time you get a raise.</div>
+    </div>
+
+    <div class="field">
+      <div class="field-head"><label for="retire">Retire at</label><output id="retireOut"></output></div>
+      <input type="range" id="retire" min="40" max="70" step="1" value="65">
+    </div>
+
+    <div class="field">
+      <div class="field-head"><label for="wait">Compare: wait to start</label><output id="waitOut"></output></div>
+      <input type="range" id="wait" min="1" max="20" step="1" value="10">
+    </div>
+
+    <button class="reset" id="reset">Reset to defaults</button>
+  </aside>
+
+  <!-- ===== Results ===== -->
+  <div class="stack">
+
+    <div class="card hero-result" aria-live="polite">
+      <h2 id="heroLabel">At 65, Future You has</h2>
+      <div class="big" id="heroValue">$0</div>
+      <div class="big-sub" id="heroSub"></div>
+      <div class="future-says" id="futureSays"></div>
+    </div>
+
+    <div class="tiles">
+      <div class="card tile">
+        <div class="label">You put in</div>
+        <div class="value" id="tPut">$0</div>
+        <div class="bar" aria-hidden="true"><span class="b-put" id="barPut"></span><span class="b-int" id="barInt"></span></div>
+        <div class="note" id="tSplit"></div>
+      </div>
+      <div class="card tile">
+        <div class="label">Interest earned</div>
+        <div class="value" id="tInt">$0</div>
+        <div class="note">Money your money made for you</div>
+      </div>
+      <div class="card tile">
+        <div class="label">Millionaire age</div>
+        <div class="value" id="tMil">–</div>
+        <div class="note" id="tMilNote"></div>
+      </div>
+      <div class="card tile">
+        <div class="label">Monthly income in retirement</div>
+        <div class="value" id="tIncome">$0</div>
+        <div class="note">Using the 4% rule</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 id="chartTitle">Account balance by age</h2>
+      <div class="legend">
+        <span><i class="swatch" style="border-color: var(--now)"></i>Start now</span>
+        <span><i class="swatch" style="border-color: var(--wait)"></i><span id="legWait">Start in 10 years</span></span>
+        <span><i class="swatch dash" style="border-color: var(--put)"></i>Money you put in</span>
+      </div>
+      <div class="chart-box" id="chartBox">
+        <canvas id="chart" role="img" aria-label="Line chart of account balance by age"></canvas>
+        <div class="tooltip" id="tip"></div>
+      </div>
+    </div>
+
+    <div class="two">
+      <div class="card callout">
+        <h2>The cost of waiting</h2>
+        <div id="waitText"></div>
+      </div>
+      <div class="card callout">
+        <h2>Goal: $1 million</h2>
+        <div id="goalText"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Milestones</h2>
+      <table>
+        <thead><tr><th>Age</th><th>You put in</th><th>Interest earned</th><th>Balance</th></tr></thead>
+        <tbody id="milestones"></tbody>
+      </table>
+    </div>
+
+  </div>
+</main>
+
+<p class="fine">For learning only, not financial advice. Real returns go up and down from year to year, and these
+  numbers ignore taxes, fees, and inflation. Interest compounds monthly, and deposits are made at the end of each month.</p>
+
+<script>
+  // ---------- Setup ----------
+  const DEFAULTS = { age: 22, start: 500, monthly: 200, rate: 7, raise: 3, retire: 65, wait: 10 };
+  const $ = id => document.getElementById(id);
+  const inputs = ["age", "start", "monthly", "rate", "raise", "retire", "wait"].reduce((o, k) => (o[k] = $(k), o), {});
+
+  const money = n => "$" + Math.round(n).toLocaleString("en-US");
+  const short = n => {
+    const a = Math.abs(n);
+    if (a >= 1e6) return "$" + (n / 1e6).toFixed(a >= 1e7 ? 1 : 2).replace(/\.?0+$/, "") + "M";
+    if (a >= 1e3) return "$" + Math.round(n / 1e3) + "k";
+    return "$" + Math.round(n);
+  };
+
+  function read() {
+    const v = {};
+    for (const k in inputs) v[k] = parseFloat(inputs[k].value);
+    if (v.retire <= v.age) {               // retirement has to be after your current age
+      v.retire = v.age + 1;
+      inputs.retire.value = v.retire;
+    }
+    return v;
+  }
+
+  // ---------- The math ----------
+  // Simulate month by month from `age` to `retire`. Saving begins at `beginAge`.
+  // Returns one point per year: { age, balance, put }.
+  function simulate(v, beginAge, monthly = v.monthly) {
+    const r = v.rate / 100 / 12;
+    let balance = 0, put = 0, deposit = monthly, started = false;
+    const points = [];
+    for (let m = 0; m <= (v.retire - v.age) * 12; m++) {
+      const age = v.age + m / 12;
+      if (m % 12 === 0) points.push({ age: Math.round(age), balance, put });
+      if (m === (v.retire - v.age) * 12) break;
+      if (!started && age >= beginAge - 1e-9) {        // first month of saving: drop in the starting amount
+        started = true;
+        balance += v.start;
+        put += v.start;
+      }
+      balance *= 1 + r;
+      if (started) {
+        balance += deposit;
+        put += deposit;
+        if ((m + 1 - (beginAge - v.age) * 12) % 12 === 0) deposit *= 1 + v.raise / 100;  // yearly raise
+      }
+    }
+    return points;
+  }
+  const finalOf = pts => pts[pts.length - 1];
+
+  // Smallest monthly amount that reaches `target` by retirement (binary search).
+  function monthlyNeeded(v, beginAge, target) {
+    let lo = 0, hi = 50000;
+    if (finalOf(simulate(v, beginAge, hi)).balance < target) return Infinity;
+    for (let i = 0; i < 50; i++) {
+      const mid = (lo + hi) / 2;
+      finalOf(simulate(v, beginAge, mid)).balance >= target ? (hi = mid) : (lo = mid);
+    }
+    return hi;
+  }
+
+  // ---------- Render ----------
+  let state = null;
+
+  function update() {
+    const v = read();
+    $("ageOut").textContent = v.age;
+    $("startOut").textContent = money(v.start);
+    $("monthlyOut").textContent = money(v.monthly);
+    $("rateOut").textContent = v.rate + "%";
+    $("raiseOut").textContent = v.raise + "%";
+    $("retireOut").textContent = v.retire;
+    $("waitOut").textContent = v.wait + (v.wait === 1 ? " year" : " years");
+    document.querySelectorAll(".chip").forEach(c => c.classList.toggle("on", +c.dataset.rate === v.rate));
+
+    const perDay = v.monthly * 12 / 365;
+    $("perDay").textContent = v.monthly > 0
+      ? `That's about $${perDay.toFixed(2)} a day${perDay < 5 ? ", less than a fast-food lunch" : perDay <= 9 ? ", about one fancy drink" : ""}.`
+      : "Even $25 a month adds up. Try it.";
+
+    const now = simulate(v, v.age);
+    const waitAge = Math.min(v.age + v.wait, v.retire - 1);
+    const later = simulate(v, waitAge);
+    const end = finalOf(now), endLater = finalOf(later);
+    const interest = end.balance - end.put;
+
+    // Hero
+    $("heroLabel").textContent = `At ${v.retire}, Future You has`;
+    $("heroValue").textContent = money(end.balance);
+    const mult = end.put > 0 ? end.balance / end.put : 0;
+    $("heroSub").textContent = end.put > 0
+      ? `from ${money(end.put)} of your own money. Every dollar you saved became ${mult.toFixed(1)} dollars.`
+      : "Add a starting amount or monthly savings to see it grow.";
+    $("futureSays").innerHTML = futureMessage(v, end, endLater);
+
+    // Tiles
+    $("tPut").textContent = money(end.put);
+    $("tInt").textContent = money(interest);
+    const putPct = end.balance > 0 ? end.put / end.balance * 100 : 100;
+    $("barPut").style.width = putPct + "%";
+    $("barInt").style.width = (100 - putPct) + "%";
+    $("tSplit").textContent = end.balance > 0 ? `${Math.round(100 - putPct)}% of your total is interest` : "";
+    const mil = now.find(p => p.balance >= 1e6);
+    $("tMil").textContent = mil ? mil.age : "Not yet";
+    $("tMilNote").textContent = mil ? `${mil.age - v.age} years from now` : `Before age ${v.retire}`;
+    $("tIncome").textContent = money(end.balance * 0.04 / 12);
+
+    // Wait card
+    const lost = end.balance - endLater.balance;
+    const catchUp = monthlyNeeded(v, waitAge, end.balance);
+    $("legWait").textContent = `Start at ${waitAge}`;
+    $("waitText").innerHTML = `
+      <p>If you wait until <strong>${waitAge}</strong> to start, Future You has
+        <span class="num">${money(endLater.balance)}</span>.</p>
+      <p>That's <span class="num loss">${money(lost)} less</span> just for waiting
+        ${waitAge - v.age} ${waitAge - v.age === 1 ? "year" : "years"}.</p>
+      <p>To catch up, you'd need to save
+        <span class="num">${isFinite(catchUp) ? money(catchUp) : "a huge amount"}/month</span>
+        instead of ${money(v.monthly)}.</p>`;
+
+    // Goal card
+    const need = monthlyNeeded(v, v.age, 1e6);
+    if (end.balance >= 1e6) {
+      $("goalText").innerHTML = `<p><span class="num gain">You get there.</span> You pass $1 million at age
+        <strong>${mil.age}</strong>.</p><p>You'd only need <span class="num">${money(need)}/month</span> to hit
+        exactly $1 million by ${v.retire}.</p>`;
+    } else {
+      $("goalText").innerHTML = `<p>You're <span class="num">${money(1e6 - end.balance)}</span> short of $1 million at ${v.retire}.</p>
+        <p>Saving <span class="num">${isFinite(need) ? money(need) : "more"}/month</span> starting now gets you there.
+        ${isFinite(need) && need > v.monthly ? `That's ${money(need - v.monthly)} more a month.` : ""}</p>`;
+    }
+
+    // Milestone table (also the chart's data in table form)
+    const ages = [...new Set([30, 40, 50, 60, v.retire].filter(a => a > v.age && a <= v.retire))];
+    $("milestones").innerHTML = ages.map(a => {
+      const p = now.find(q => q.age === a) || end;
+      return `<tr><td>${a}${a === v.retire ? " (retire)" : ""}</td><td>${money(p.put)}</td>
+        <td>${money(p.balance - p.put)}</td><td>${money(p.balance)}</td></tr>`;
+    }).join("");
+
+    $("chartTitle").textContent = `Account balance by age, ${v.age} to ${v.retire}`;
+    state = { v, now, later, waitAge };
+    draw();
+  }
+
+  function futureMessage(v, end, endLater) {
+    const income = end.balance * 0.04 / 12;
+    if (end.balance <= 0) return `<strong>Future You:</strong> "Hello? Anyone saving for me?"`;
+    if (end.balance >= 3e6) return `<strong>Future You:</strong> "Thank you. I retired comfortably and I'm still planning trips."`;
+    if (end.balance >= 1e6) return `<strong>Future You:</strong> "We made it to millionaire. Starting at ${v.age} was the best decision we made."`;
+    if (end.balance >= 3e5) return `<strong>Future You:</strong> "That's about ${money(income)} a month in retirement. Solid. A little more each month would make it great."`;
+    return `<strong>Future You:</strong> "It's a start! Try raising your monthly amount and watch what happens."`;
+  }
+
+  // ---------- Chart (hand-drawn on canvas) ----------
+  const canvas = $("chart"), ctx = canvas.getContext("2d"), tip = $("tip"), box = $("chartBox");
+  const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  let geo = null, hoverAge = null;
+
+  function niceMax(x) {
+    if (x <= 0) return 1000;
+    const p = Math.pow(10, Math.floor(Math.log10(x)));
+    for (const m of [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10]) if (m * p >= x) return m * p;
+  }
+
+  function draw() {
+    if (!state) return;
+    const { v, now, later } = state;
+    const dpr = window.devicePixelRatio || 1;
+    const W = box.clientWidth, H = box.clientHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    const pad = { l: 58, r: W < 500 ? 16 : 112, t: 12, b: 32 };
+    const yMax = niceMax(Math.max(...now.map(p => p.balance), ...later.map(p => p.balance), 1));
+    const x = a => pad.l + (a - v.age) / (v.retire - v.age) * (W - pad.l - pad.r);
+    const y = val => H - pad.b - val / yMax * (H - pad.t - pad.b);
+    geo = { x, y, pad, W, H };
+
+    // grid + y labels
+    ctx.font = "12px Inter, sans-serif";
+    ctx.fillStyle = css("--muted");
+    ctx.textAlign = "right"; ctx.textBaseline = "middle";
+    for (let i = 0; i <= 4; i++) {
+      const val = yMax * i / 4, yy = Math.round(y(val)) + 0.5;
+      ctx.strokeStyle = i === 0 ? "#c9d1dd" : "#eef1f6";
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(pad.l, yy); ctx.lineTo(W - pad.r, yy); ctx.stroke();
+      ctx.fillText(short(val), pad.l - 8, yy);
+    }
+    // x labels
+    ctx.textAlign = "center"; ctx.textBaseline = "top";
+    const span = v.retire - v.age, step = span > 30 ? 10 : span > 12 ? 5 : 2;
+    for (let a = Math.ceil(v.age / step) * step; a <= v.retire; a += step) {
+      ctx.fillText(a, x(a), H - pad.b + 8);
+    }
+
+    const line = (pts, key, color, dashed) => {
+      ctx.strokeStyle = color; ctx.lineWidth = 2.25; ctx.lineJoin = "round";
+      ctx.setLineDash(dashed ? [6, 5] : []);
+      ctx.beginPath();
+      pts.forEach((p, i) => i ? ctx.lineTo(x(p.age), y(p[key])) : ctx.moveTo(x(p.age), y(p[key])));
+      ctx.stroke();
+      ctx.setLineDash([]);
+    };
+    line(now, "put", css("--put"), true);
+    line(later, "balance", css("--wait"), false);
+    line(now, "balance", css("--now"), false);
+
+    // direct labels at line ends (wide screens only), nudged apart so they never overlap
+    if (W >= 500) {
+      const ends = [
+        { t: "Start now", v: finalOf(now).balance, c: css("--now") },
+        { t: "Start at " + state.waitAge, v: finalOf(later).balance, c: css("--wait") },
+        { t: "Put in", v: finalOf(now).put, c: css("--put") },
+      ].map(e => ({ ...e, yy: y(e.v) })).sort((a, b) => a.yy - b.yy);
+      for (let i = 1; i < ends.length; i++) if (ends[i].yy - ends[i - 1].yy < 30) ends[i].yy = ends[i - 1].yy + 30;
+      ctx.textAlign = "left";
+      ends.forEach(e => {
+        ctx.fillStyle = e.c;
+        ctx.beginPath(); ctx.arc(x(v.retire), y(e.v), 4, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = css("--ink"); ctx.font = "600 12px Inter, sans-serif"; ctx.textBaseline = "bottom";
+        ctx.fillText(e.t, x(v.retire) + 10, e.yy);
+        ctx.fillStyle = css("--muted"); ctx.font = "12px Inter, sans-serif"; ctx.textBaseline = "top";
+        ctx.fillText(short(e.v), x(v.retire) + 10, e.yy + 1);
+      });
+    }
+
+    // hover crosshair + markers
+    if (hoverAge !== null) {
+      const xx = Math.round(x(hoverAge)) + 0.5;
+      ctx.strokeStyle = "#9aa6b6"; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(xx, pad.t); ctx.lineTo(xx, H - pad.b); ctx.stroke();
+      const i = hoverAge - v.age;
+      [[later[i].balance, css("--wait")], [now[i].put, css("--put")], [now[i].balance, css("--now")]].forEach(([val, c]) => {
+        ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(x(hoverAge), y(val), 6, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x(hoverAge), y(val), 4.5, 0, Math.PI * 2); ctx.fill();
+      });
+    }
+  }
+
+  function onMove(clientX) {
+    if (!state || !geo) return;
+    const { v, now, later, waitAge } = state;
+    const rect = canvas.getBoundingClientRect();
+    const px = clientX - rect.left;
+    const t = (px - geo.pad.l) / (geo.W - geo.pad.l - geo.pad.r);
+    const age = Math.max(v.age, Math.min(v.retire, Math.round(v.age + t * (v.retire - v.age))));
+    hoverAge = age;
+    draw();
+    const i = age - v.age;
+    tip.innerHTML = `<div class="t-age">Age ${age}</div>
+      <div class="row"><span><i style="background:${css("--now")}"></i>Start now</span><b>${money(now[i].balance)}</b></div>
+      <div class="row"><span><i style="background:${css("--wait")}"></i>Start at ${waitAge}</span><b>${money(later[i].balance)}</b></div>
+      <div class="row"><span><i style="background:${css("--put")}"></i>Put in</span><b>${money(now[i].put)}</b></div>`;
+    tip.style.opacity = 1;
+    const tx = geo.x(age), tw = tip.offsetWidth;
+    tip.style.left = (tx + 14 + tw > geo.W ? tx - tw - 14 : tx + 14) + "px";
+    tip.style.top = "10px";
+  }
+  function onLeave() { hoverAge = null; tip.style.opacity = 0; draw(); }
+
+  canvas.addEventListener("mousemove", e => onMove(e.clientX));
+  canvas.addEventListener("mouseleave", onLeave);
+  canvas.addEventListener("touchstart", e => onMove(e.touches[0].clientX), { passive: true });
+  canvas.addEventListener("touchmove", e => onMove(e.touches[0].clientX), { passive: true });
+  canvas.addEventListener("touchend", onLeave);
+  window.addEventListener("resize", draw);
+
+  // ---------- Wire up controls ----------
+  for (const k in inputs) inputs[k].addEventListener("input", update);
+  document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => {
+    inputs.rate.value = c.dataset.rate; update();
+  }));
+  $("reset").addEventListener("click", () => {
+    for (const k in DEFAULTS) inputs[k].value = DEFAULTS[k];
+    update();
+  });
+
+  update();
+</script>
+</body>
+</html>
