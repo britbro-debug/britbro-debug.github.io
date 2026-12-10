@@ -2,28 +2,267 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Coming Soon</title>
-  <style>
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #1f2a44;
-      color: #f5f7fa;
-      font-family: "Segoe UI", Arial, sans-serif;
-      text-align: center;
-    }
-    h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
-    p { color: #c9d1e0; }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Britain Baird | Résumé</title>
+  <meta name="description" content="Britain Baird is a BYU business student who uses AI and automation to make business operations run better.">
+
+  <!-- Bootstrap 5 + Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link href="css/styles.css" rel="stylesheet">
 </head>
-<body>
-  <div>
-    <h1>Site Under Construction</h1>
-    <p>A new portfolio is on the way. Check back soon.</p>
-  </div>
+<body data-bs-spy="scroll" data-bs-target="#sideNav" data-bs-offset="80" tabindex="0">
+
+  <!-- Navigation: top bar on phones, fixed sidebar on desktop -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="sideNav">
+    <div class="container-fluid flex-lg-column">
+      <a class="navbar-brand" href="#about">
+        <span class="d-lg-none">Britain Baird</span>
+        <img class="profile-img" src="assets/img/headshot.jpg" alt="Headshot of Britain Baird">
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive"
+              aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarResponsive">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+          <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#interests">Interests</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- ABOUT -->
+    <section class="resume-section" id="about">
+      <h1 class="hero-name"><span class="first">Britain</span> <span class="last">Baird</span></h1>
+      <p class="subheading mb-4">
+        South Jordan, Utah &middot;
+        <a href="mailto:britcharlb@gmail.com">britcharlb@gmail.com</a>
+      </p>
+      <p class="lead mb-3">
+        Business student at Brigham Young University's Marriott School of Business, interested in
+        <strong>operations, AI, finance, and strategy</strong>.
+      </p>
+      <p class="lead mb-4">
+        I put AI and automation to work on real business problems. Right now that means running the
+        technology and operations side of a tax advisory firm with a 500+ client base: finding where the
+        team is losing hours, putting the right tool in place, and making sure people actually use it.
+      </p>
+      <div class="social-icons">
+        <a href="https://www.linkedin.com/in/britain-baird-b725a0354" target="_blank" rel="noopener" aria-label="LinkedIn profile">
+          <i class="bi bi-linkedin"></i>
+        </a>
+        <a href="mailto:britcharlb@gmail.com" aria-label="Send me an email">
+          <i class="bi bi-envelope-fill"></i>
+        </a>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="resume-section" id="experience">
+      <h2 class="section-title">Experience</h2>
+
+      <div class="resume-item">
+        <div class="d-flex flex-column flex-md-row justify-content-between">
+          <h3>Tax Technology &amp; Operations Lead</h3>
+          <span class="resume-date">Oct 2025 – Present</span>
+        </div>
+        <p class="org">Smith Tax Advisors LLC &middot; Murray, UT</p>
+        <ul>
+          <li>Led the firm-wide implementation of Canopy practice management software as the primary internal
+            systems owner, building automated task templates, status-change workflows, and a reusable library of
+            client and engagement letter templates for a <span class="metric">500+ client</span> base.</li>
+          <li>Managed 1040 client intake for <span class="metric">100+ clients</span> using StanfordTax (AI-powered
+            intake), cutting manual intake time by <span class="metric">~50%</span>, speeding up document turnaround
+            by <span class="metric">20%</span>, and reducing client communication volume by
+            <span class="metric">30%</span>.</li>
+          <li>Built AI workflows with Claude, including an automated morning digest that surfaces upcoming deadlines
+            and priority emails for firm leadership, plus email triage and drafting of client letters and SOPs.</li>
+          <li>Serve as the main point of coordination between firm leadership, internal staff, and external partners
+            to keep systems and client service operations aligned.</li>
+        </ul>
+      </div>
+
+      <div class="resume-item">
+        <div class="d-flex flex-column flex-md-row justify-content-between">
+          <h3>Sales Representative</h3>
+          <span class="resume-date">Jan 2025 – Aug 2025</span>
+        </div>
+        <p class="org">Team Up Athletics &middot; Logan, UT</p>
+        <ul>
+          <li>Grew and managed relationships with <span class="metric">20+</span> coaches and athletic directors
+            across a territory running from Brigham City, UT to Preston, ID.</li>
+          <li>Led outbound outreach and guided clients through the full custom apparel sales cycle, from pitch to
+            close.</li>
+          <li>Built the brand's Instagram presence from scratch to <span class="metric">400+ followers</span> in a
+            few months.</li>
+        </ul>
+      </div>
+
+      <div class="resume-item">
+        <div class="d-flex flex-column flex-md-row justify-content-between">
+          <h3>Administration Assistant</h3>
+          <span class="resume-date">Sep 2024 – Jun 2025</span>
+        </div>
+        <p class="org">Hillyard, Anderson &amp; Olsen &middot; Logan, UT</p>
+        <ul>
+          <li>Managed day-to-day office operations for an 11-person law firm, including scheduling, correspondence,
+            and high-volume records management.</li>
+          <li>Helped move the firm's paper records to digital, keeping a large and growing document backlog accurate
+            and organized.</li>
+        </ul>
+      </div>
+
+      <div class="resume-item">
+        <div class="d-flex flex-column flex-md-row justify-content-between">
+          <h3>Full-Time Volunteer Missionary</h3>
+          <span class="resume-date">Sep 2022 – Sep 2024</span>
+        </div>
+        <p class="org">The Church of Jesus Christ of Latter-day Saints &middot; Guyana and Trinidad &amp; Tobago</p>
+        <ul>
+          <li>Trained and mentored teams of volunteers, with leadership responsibility in both countries.</li>
+          <li>Delivered presentations, workshops, and one-on-one instruction to individuals and groups every week.</li>
+          <li>Built cross-cultural communication skills working with diverse people every day.</li>
+          <li>Planned and supervised logistics for group activities and service projects.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="resume-section" id="education">
+      <h2 class="section-title">Education</h2>
+
+      <div class="resume-item">
+        <div class="d-flex flex-column flex-md-row justify-content-between">
+          <h3>Brigham Young University</h3>
+          <span class="resume-date">Aug 2026 – Dec 2028 (expected)</span>
+        </div>
+        <p class="org">Marriott School of Business &middot; Pre-Business &middot; Provo, UT</p>
+        <p class="mb-1">Pursuing a major in finance, accounting, management, or strategy.</p>
+        <p class="mb-0"><strong>Relevant coursework:</strong> Principles of Accounting (ACC 200), Introduction to
+          Information Systems (IS 201: Excel VBA, SQL, Tableau, HTML/CSS), Management Communication, Statistics.</p>
+      </div>
+
+      <div class="resume-item">
+        <div class="d-flex flex-column flex-md-row justify-content-between">
+          <h3>Ensign College</h3>
+          <span class="resume-date">Apr 2025 – Apr 2026</span>
+        </div>
+        <p class="org">Associate of Science, Technology Account Management &middot; Salt Lake City, UT</p>
+        <p class="mb-1"><strong>GPA:</strong> 3.97 / 4.00</p>
+        <p class="mb-0"><strong>Focus areas:</strong> Digital technology sales and sales funnel fundamentals, Excel
+          and business data skills, strategic planning and business problem-solving.</p>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="resume-section" id="skills">
+      <h2 class="section-title">Skills &amp; Certifications</h2>
+
+      <div class="row g-4 mb-5">
+        <div class="col-md-6 skill-group">
+          <h3>Tools &amp; Technology</h3>
+          <span class="skill-badge">Claude &amp; Claude Code</span>
+          <span class="skill-badge">Canopy</span>
+          <span class="skill-badge">StanfordTax</span>
+          <span class="skill-badge">Microsoft Excel</span>
+          <span class="skill-badge">PowerPoint</span>
+          <span class="skill-badge">Microsoft 365</span>
+          <span class="skill-badge">HubSpot</span>
+          <span class="skill-badge">Tableau</span>
+          <span class="skill-badge">SQL</span>
+          <span class="skill-badge">HTML &amp; CSS</span>
+        </div>
+        <div class="col-md-6 skill-group">
+          <h3>Business Skills</h3>
+          <span class="skill-badge">AI tool implementation</span>
+          <span class="skill-badge">Workflow automation</span>
+          <span class="skill-badge">Process improvement</span>
+          <span class="skill-badge">Client relationships</span>
+          <span class="skill-badge">Inbound sales</span>
+          <span class="skill-badge">Presenting &amp; training</span>
+          <span class="skill-badge">Cross-cultural communication</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <h3>Certifications</h3>
+        <ul class="list-unstyled cert-list">
+          <li><i class="bi bi-patch-check-fill"></i>
+            <span><strong>Microsoft Office Specialist: Excel Associate (Microsoft 365 Apps)</strong><br>
+            Certiport / Pearson VUE &middot; Aug 2025</span></li>
+          <li><i class="bi bi-patch-check-fill"></i>
+            <span><strong>HubSpot Inbound Sales Certification</strong><br>HubSpot Academy &middot; Sep 2025</span></li>
+          <li><i class="bi bi-patch-check-fill"></i>
+            <span><strong>HubSpot Inbound Certification</strong><br>HubSpot Academy &middot; Oct 2025</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- INTERESTS -->
+    <section class="resume-section" id="interests">
+      <h2 class="section-title">Interests</h2>
+      <div class="row g-4">
+        <div class="col-sm-6 col-xl-3">
+          <div class="interest-card">
+            <i class="bi bi-dribbble"></i>
+            <h3>Staying Active</h3>
+            <p>Basketball, soccer, pickleball, and the gym most days.</p>
+          </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+          <div class="interest-card">
+            <i class="bi bi-cpu"></i>
+            <h3>Building with AI</h3>
+            <p>Creating custom Claude skills and workflows that save real time.</p>
+          </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+          <div class="interest-card">
+            <i class="bi bi-book"></i>
+            <h3>Reading</h3>
+            <p>Books on money and careers, like <em>The Algebra of Wealth</em>.</p>
+          </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+          <div class="interest-card">
+            <i class="bi bi-people"></i>
+            <h3>Teaching</h3>
+            <p>Teaching a recurring Sunday school class at church.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    &copy; 2026 Britain Baird
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Close the mobile menu after tapping a link
+    document.querySelectorAll('#navbarResponsive .nav-link').forEach(function (link) {
+      link.addEventListener('click', function () {
+        var menu = document.getElementById('navbarResponsive');
+        if (menu.classList.contains('show')) {
+          bootstrap.Collapse.getOrCreateInstance(menu).hide();
+        }
+      });
+    });
+  </script>
 </body>
 </html>
